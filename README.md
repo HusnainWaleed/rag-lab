@@ -18,9 +18,25 @@ python -m unittest discover -s tests -v
 python -m src.retrieve examples/corpus "restore inventory backup"
 ```
 
+## Run the retrieval benchmark
+
+```sh
+python -m src.benchmark examples/corpus examples/retrieval-cases.json --top-k 3
+```
+
+Each labeled query specifies an expected source filename or `null` for expected
+abstention. The top-k source hit rate is the fraction of answerable queries
+whose expected source appears among the first k chunks. It is `null` when
+there are no answerable queries. The abstention rate is the fraction of all
+queries for which retrieval returns insufficient evidence.
+
+The command prints aggregate metrics and per-case JSON results to stdout.
+It exits with status 1 if any expected source is missed or an abstention
+label is violated.
+
 ## Next milestone
 
-Add a labeled retrieval dataset, embeddings, retrieval comparison and a model adapter that produces evidence-grounded answers and abstains when support is missing.
+Add embeddings, retrieval comparison and a model adapter that produces evidence-grounded answers and abstains when support is missing.
 
 ## Structure
 

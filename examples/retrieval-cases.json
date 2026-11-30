@@ -1,0 +1,6 @@
+[
+  {"query": "restore inventory backup", "expected_source": "recovery.md"},
+  {"query": "registry pull credentials", "expected_source": "deploy.md"},
+  {"query": "inspect readiness endpoint", "expected_source": "deploy.md"},
+  {"query": "photosynthesis chlorophyll", "expected_source": null}
+]
